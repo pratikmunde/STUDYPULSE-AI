@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyPulse AI — Smart Student Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+
+  <nav class="navbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      StudyPulse <span class="gradient-text">AI</span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#planner">AI Studio</a>
+      <a href="#saved">Library</a>
+    </div>
+    <div class="nav-auth" id="navAuth" style="display: none;">
+      <span class="user-chip" id="userBadge">Student</span>
+      <button type="button" id="logoutBtn" class="btn danger">Logout</button>
+    </div>
+  </nav>
+
+  <!-- Auth Section (Shown when logged out) -->
+  <section id="authSection" class="auth-wrapper">
+    <div class="hero compact-hero">
+      <div class="badge">Student Workspace Portal</div>
+      <h1>Sign In to <span class="gradient-text">StudyPulse AI</span></h1>
+      <p>Create your student account or log in to manage study plans, notes, and AI quizzes.</p>
+    </div>
+
+    <div class="card glass auth-card">
+      <div class="tab-row">
+        <button type="button" id="tabLogin" class="tab-btn active">Login</button>
+        <button type="button" id="tabRegister" class="tab-btn">Create Account</button>
+      </div>
+
+      <form id="loginForm">
+        <div class="input-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" placeholder="student@example.com" required />
+        </div>
+        <div class="input-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required />
+        </div>
+        <button type="submit" class="btn glow-btn full-btn">Login to Workspace</button>
+      </form>
+
+      <form id="registerForm" style="display: none;">
+        <div class="input-group">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" placeholder="Your full name" required />
+        </div>
+        <div class="input-group">
+          <label for="regEmail">Email</label>
+          <input type="email" id="regEmail" placeholder="student@example.com" required />
+        </div>
+        <div class="input-group">
+          <label for="regPassword">Password (min 4 chars)</label>
+          <input type="password" id="regPassword" placeholder="Create a password" minlength="4" required />
+        </div>
+        <button type="submit" class="btn glow-btn full-btn">Sign Up &amp; Enter</button>
+      </form>
+
+      <p id="authMsg" class="msg"></p>
+    </div>
+  </section>
+
+  <!-- Main App (Shown when logged in) -->
+  <div id="appWorkspace" style="display: none;">
+    <header id="home" class="hero">
+      <div class="badge">Next-Gen Study Copilot</div>
+      <h1>Master Any Topic in <span class="gradient-text">Half the Time</span></h1>
+      <p>Organize your syllabus, track completion, save notes, and generate AI study plans &amp; quizzes.</p>
+    </header>
+
+    <main class="container">
+      <section id="dashboard" class="stats-grid">
+        <div class="stat-card glass">
+          <div class="stat-top">
+            <span>Total Study Plans</span>
+            <span class="icon-pill">01</span>
+          </div>
+          <strong id="totalCount">0</strong>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-top">
+            <span>Completed Topics</span>
+            <span class="icon-pill">02</span>
+          </div>
+          <strong id="completedCount">0</strong>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-top">
+            <span>Subjects Covered</span>
+            <span class="icon-pill">03</span>
+          </div>
+          <strong id="subjectCount">0</strong>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-top">
+            <span>AI Engine Status</span>
+            <span class="icon-pill">AI</span>
+          </div>
+          <strong id="aiStatus" class="status-text">Demo Mode</strong>
+        </div>
+      </section>
+
+      <section id="planner" class="two-col">
+        <div class="card glass">
+          <div class="card-header">
+            <h2>Create Study Session</h2>
+            <p class="sub">Save notes to SQLite or trigger AI generation</p>
+          </div>
+
+          <form id="studyForm">
+            <div class="input-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" placeholder="e.g., Data Structures / Operating Systems" required />
+            </div>
+
+            <div class="input-group">
+              <label for="topic">Topic</label>
+              <input type="text" id="topic" placeholder="e.g., Binary Search Trees" required />
+            </div>
+
+            <div class="input-group">
+              <label for="studyDate">Target Date</label>
+              <input type="date" id="studyDate" required />
+            </div>
+
+            <div class="input-group">
+              <label for="notes">Key Notes &amp; Formulas</label>
+              <textarea id="notes" rows="4" placeholder="Paste important definitions, formulas, or concepts..." required></textarea>
+            </div>
+
+            <div class="btn-row">
+              <button type="submit" class="btn primary">Save Session</button>
+              <button type="button" id="aiBtn" class="btn glow-btn">Generate AI Plan &amp; Quiz</button>
+            </div>
+          </form>
+          <p id="messageBox" class="msg"></p>
+        </div>
+
+        <div class="card glass ai-panel">
+          <div class="card-header">
+            <h2>AI Study Plan &amp; Quiz</h2>
+            <p class="sub">Instant action plan &amp; self-test questions</p>
+          </div>
+          <div id="aiOutput" class="ai-box">
+            <div class="empty-state">
+              <div class="sparkle">*</div>
+              <p>Enter a <strong>Subject</strong> and <strong>Topic</strong> on the left, then click <strong>Generate AI Plan &amp; Quiz</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="saved" class="card glass full-width">
+        <div class="card-header library-header">
+          <div>
+            <h2>Saved Study Library</h2>
+            <p class="sub">Filter by subject/topic, toggle completion, or remove items</p>
+          </div>
+          <input type="text" id="searchInput" class="search-box" placeholder="Search subject, topic, or notes..." />
+        </div>
+        <div id="itemsList" class="items-list">
+          <p class="muted">Loading saved sessions...</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
